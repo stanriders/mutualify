@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Mutualify.Configuration;
 using Mutualify.Database;
 using Mutualify.Database.Models;
@@ -23,7 +23,6 @@ using Newtonsoft.Json;
 using Npgsql;
 using Serilog;
 using Serilog.Settings.Configuration;
-using SerilogTracing;
 using UAParser;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,10 +30,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration, new ConfigurationReaderOptions() {SectionName = "Logging" })
     .ReadFrom.Services(services));
-
-using var tracer = new ActivityListenerConfiguration()
-    .Instrument.AspNetCoreRequests()
-    .TraceToSharedLogger();
 
 #region Services
 
